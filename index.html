@@ -4,28 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computational Physics — Problem Set</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f4ee;
+  --bg:#fafafa;
   --bg-2:#ffffff;
   --panel:#ffffff;
-  --panel-2:#f1ede3;
+  --panel-2:#f0f0f0;
   --bezel:#ffffff;
-  --line:rgba(20,24,32,0.10);
-  --line-soft:rgba(20,24,32,0.045);
-  --text:#20262f;
-  --text-dim:#5a6472;
-  --text-dimmer:#8790a0;
-  --amber:#b56b0c;
-  --amber-glow:rgba(181,107,12,0.25);
-  --cyan:#1f7a94;
-  --rose:#c14a2f;
-  --serif:'Source Serif 4', Georgia, serif;
-  --sans:'Inter', -apple-system, 'Segoe UI', sans-serif;
-  --mono:'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --line:rgba(0,0,0,0.14);
+  --line-soft:rgba(0,0,0,0.05);
+  --text:#111111;
+  --text-dim:#555555;
+  --text-dimmer:#888888;
+  --amber:#111111;
+  --amber-glow:rgba(0,0,0,0.12);
+  --cyan:#333333;
+  --rose:#333333;
+  --serif:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --sans:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
 }
 
 *{box-sizing:border-box;}
@@ -86,6 +83,7 @@ nav.tabs{
 
 main{ padding:18px clamp(16px,3.4vw,44px) 26px; min-width:0; }
 .panel{ display:none; max-width:860px; }
+.panel:has(.desc.wide){ max-width:1200px; }
 .panel.active{ display:block; animation:fadein 0.35s ease; }
 @keyframes fadein{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;} }
 
@@ -97,7 +95,15 @@ main{ padding:18px clamp(16px,3.4vw,44px) 26px; min-width:0; }
   font-family:var(--serif); font-size:clamp(1.25rem,2.2vw,1.6rem); font-weight:600;
   margin:0 0 12px; color:var(--text);
 }
-.panel .desc{ color:var(--text-dim); font-size:0.95rem; line-height:1.6; max-width:68ch; margin-bottom:22px; }
+.panel .desc{ color:var(--text-dim); font-size:0.95rem; line-height:1.6; max-width:68ch; margin:18px 0 0; }
+.panel .desc:empty{ display:none; }
+.panel .desc.wide{ max-width:none; }
+.extension-list{ display:flex; flex-direction:column; gap:12px; margin-top:20px; max-width:640px; }
+.extension-item{ display:flex; align-items:center; justify-content:space-between; padding:16px 20px; border:1px solid var(--line); border-radius:10px; text-decoration:none; color:var(--text); background:var(--panel); transition:border-color 0.15s, transform 0.15s; }
+.extension-item:not(.extension-placeholder):hover{ border-color:var(--amber); transform:translateX(2px); }
+.extension-name{ font-size:1rem; }
+.extension-arrow{ color:var(--text-dim); font-size:0.9rem; }
+.extension-placeholder{ opacity:0.5; cursor:default; }
 .panel .desc em{ color:var(--text); font-style:normal; border-bottom:1px dotted var(--text-dimmer); }
 
 /* ---------- Controls ---------- */
@@ -127,7 +133,7 @@ main{ padding:18px clamp(16px,3.4vw,44px) 26px; min-width:0; }
   padding:9px 16px; border-radius:5px; cursor:pointer; align-self:flex-end;
   transition:background 0.15s, color 0.15s;
 }
-.btn:hover{ background:var(--amber); color:#1a1206; }
+.btn:hover{ background:var(--amber); color:#ffffff; }
 
 /* ---------- Scopes (canvas bezels) ---------- */
 .scope{
@@ -169,10 +175,23 @@ main{ padding:18px clamp(16px,3.4vw,44px) 26px; min-width:0; }
 
 .hint{ font-size:0.82rem; color:var(--text-dimmer); margin:-8px 0 20px; font-family:var(--mono); }
 
-footer.site{
-  text-align:center; padding:12px; color:var(--text-dimmer); font-family:var(--mono); font-size:11px;
-  border-top:1px solid var(--line);
+/* ---------- Orbital mini-grid (Task 10) ---------- */
+.orbital-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.scope.mini{ padding:8px 8px 6px; margin-bottom:0; }
+.scope.mini canvas{ aspect-ratio:1/1; }
+.colorbar{
+  display:flex; align-items:center; gap:8px; margin:10px 2px 4px;
+  font-family:var(--mono); font-size:10px; color:var(--text-dimmer);
+  text-transform:uppercase; letter-spacing:0.08em;
 }
+.colorbar-grad{
+  flex:1; height:8px; border-radius:4px; border:1px solid var(--line);
+  background:linear-gradient(90deg,#00008f,#0020ff,#00ffff,#7fff7a,#ffff00,#ff2000,#800000);
+}
+@media(max-width:700px){
+  .orbital-grid{ grid-template-columns:1fr; }
+}
+
 
 /* ---------- Mobile ---------- */
 @media(max-width:820px){
@@ -195,7 +214,10 @@ footer.site{
 <body>
 
 <header class="site">
-  <p class="brand-eyebrow">Computational Physics — Problem Set</p>
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+    <p class="brand-eyebrow">Computational Physics — Problem Set</p>
+    <a class="btn" href="https://drive.google.com/drive/folders/1RmmVH885K0DwAkTIPZei67VmtZtwv7Ed" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Google Drive ↗</a>
+  </div>
 </header>
 
 <div class="app">
@@ -209,6 +231,8 @@ footer.site{
     <button class="tab-btn" data-tab="box"><span class="num">Task 07</span><span class="name">Particle in a Box</span></button>
     <button class="tab-btn" data-tab="bell"><span class="num">Task 08</span><span class="name">Quantum vs Classical Mismatch</span></button>
     <button class="tab-btn" data-tab="compton"><span class="num">Task 09</span><span class="name">Compton Scattering</span></button>
+    <button class="tab-btn" data-tab="orbitals"><span class="num">Task 10</span><span class="name">Atomic Orbitals</span></button>
+    <button class="tab-btn" data-tab="extensions"><span class="num">Extra</span><span class="name">Extensions</span></button>
   </nav>
 
   <main>
@@ -238,6 +262,7 @@ footer.site{
         <div class="scope-head"><span>X–Y trace</span><span id="walkStatus">drawing…</span></div>
         <canvas id="walkCanvas"></canvas>
       </div>
+      <p class="desc">To create a 2D random walk, I used the NumPy random module in Python to generate a random radian (0 to 2π), then used sin and cos, multiplied by the step sizes, to generate each displacement, using cos for x-axis changes and sin for y-axis changes. The core challenge is to ensure the code can generate random steps in a short time frame. Instead of using slow for loops for every calculation, the function generates all needed angles and step-size changes in advance, making the code more optimised. To make the step size and steps changeable according to the user's requirements, we first considered allowing user inputs from the terminal. However, this required the code to be terminated and restarted for every change, so we implemented a slider through widgets of matplotlib. This allowed customisable steps, step sizes and number of walks without restarting the code.</p>
     </section>
 
     <!-- TASK 02 : BROWNIAN MOTION -->
@@ -253,6 +278,9 @@ footer.site{
         <div class="scope-head"><span>Gas particles vs. large particle</span><span id="brownianStatus">t = 0.0 ps</span></div>
         <canvas id="brownianCanvas"></canvas>
       </div>
+      <p class="desc wide">To better understand how to approach the Brownian motion tasks, we began by researching Wikipedia to explore how random fluctuations in a particle's position could be explained or simulated. According to our research, within such a fluid, there is no preferential direction of flow, meaning the overall linear and angular momenta of the fluid remain zero over time. We discovered that using randomised functions from Python libraries would effectively simulate these random movements. We focused on a primary equation that allowed us to sample randomised velocity vectors for the smaller, lighter particles, enabling us to apply conservation of momentum and energy during collisions to plot the large sphere's movement.
+      <br><br>
+      During our research, we also explored Graham's law of diffusion, formulated by Scottish chemist Thomas Graham. While this applies to gas kinetics and relative diffusion rates (v ∝ 1/√m), it provided valuable context on how mass affects particle speeds in a system. Before beginning the programming, we planned to define all the necessary functions upfront and then iterate through them to simulate each elastic collision as the smaller molecules hit the larger one. The two core functions handled the displacement of the large ball after a collision and tracked the updated states of both particles during each interaction. By advancing through time steps, each calculation produced a new graph with updated particle positions, resulting in a full animation of the process. One of our main challenges was handling boundary conditions and elastic collisions between particles and the container walls, which required extensive online research to resolve.</p>
     </section>
 
     <!-- TASK 03 : THERMAL -->
@@ -291,6 +319,7 @@ footer.site{
           <canvas id="einsteinCanvas"></canvas>
         </div>
       </div>
+      <p class="desc"></p>
     </section>
 
     <!-- TASK 04 : PHOTOELECTRIC EFFECT -->
@@ -302,6 +331,7 @@ footer.site{
         <div class="scope-head"><span>Stopping voltage by metal</span><span>0 – 2.5×10¹⁵ Hz</span></div>
         <canvas id="photoCanvas"></canvas>
       </div>
+      <p class="desc">For task 4, since we never learnt about the photoelectric effect (a topic introduced later in the physics curriculum), we did a lot of research beforehand on the topic. The main learning point was that the work function defines the minimum energy required for an electron to be emitted from the surface of a metal; the photoelectric effect varies per metal, and this exactly is what the task is asking us to plot. Using dictionaries for this was quite useful since we could assign multiple values to each metal that we had to plot. Albert Einstein discovered the explanation for the cutoff frequency in 1905, which he later published in his paper. The cutoff frequency is the minimum frequency at which electrons can be emitted. Through online resources, we discovered that the photoelectric effect could be investigated using an anode and cathode. Shining UV light at the anode emits electrons, which go towards the cathode, and by arranging it in a simple circuit, voltage and current can be measured and therefore figure out the energy required. In essence, as long as there is at least one photon with enough energy to transfer it to a bound electron, a photoelectron will appear on the surface of the electrode.</p>
     </section>
 
     <!-- TASK 05 : BOHR -->
@@ -317,6 +347,7 @@ footer.site{
         <div class="scope-head"><span id="bohrTitle">Photon emissions · Z = 1</span><span>λ vs photon energy</span></div>
         <canvas id="bohrCanvas"></canvas>
       </div>
+      <p class="desc"></p>
     </section>
 
     <!-- TASK 06 : ELECTRON DIFFRACTION -->
@@ -328,6 +359,11 @@ footer.site{
         <div class="scope-head"><span>Diffraction rings by accelerating voltage</span><span>1 – 5 kV</span></div>
         <canvas id="diffractionCanvas"></canvas>
       </div>
+      <p class="desc">At first, we thought this experiment was similar to the gold foil experiment carried out by Ernest Rutherford. Still, in fact, electron diffraction was done to answer the proposed question: if matter could also act like waves? It tried to prove wave-particle duality. Einstein already showed light waves could act like particles, but de Broglie went a step further.
+      <br><br>
+      The experiment consisted of emitting electrons through graphite to act as a diffraction grating (slits of space, same as when done with photons). To apply this to a program, we had to understand that the electrons interfered with themselves and thus created concentric rings across the screen.
+      <br><br>
+      When we began this task, we first understood why a phosphor screen is used, which wasn't explained in class. The phosphor screen acts as a detection system for detecting areas of high electron intensity created by constructive interference as the angle of the electron beam increases. As an electron either reflects completely or passes through the atom, the phosphor absorbs the electron and is excited. In these higher energy states, excess energy is released as luminescence (visible light) when de-exciting, giving a clear visual aid for where electron intensity is the greatest.</p>
     </section>
 
     <!-- TASK 07 : PARTICLE IN A BOX -->
@@ -343,11 +379,12 @@ footer.site{
         <div class="scope-head" id="boxHead"><span>Probability density</span><span>x in Å</span></div>
         <canvas id="boxCanvas"></canvas>
       </div>
+      <p class="desc"></p>
     </section>
 
     <!-- TASK 08 : CLASSICAL vs QUANTUM DETECTOR MISMATCH -->
     <section class="panel" id="panel-bell">
-      <p class="panel-eyebrow">Task 08 · Quantum correlations</p>
+      <p class="panel-eyebrow">Task 08 · Quantum cryptography</p>
       <h2>Classical vs Quantum Detector Mismatch</h2>
 
       <div class="controls tight">
@@ -367,6 +404,9 @@ footer.site{
         <canvas id="bellCanvas"></canvas>
       </div>
       <p class="hint" id="bellProbReadout">Mismatch probability: 0</p>
+      <p class="desc wide">Normal cryptography is something that everyone has heard of due to its prevalence in WW2, and as technology has developed, Erwin Schrödinger's theory could actually be put into practical use. The whole technology is based on photons of different polarisations being sent to and from two different people. The very interesting thing about this form of cryptography is that if someone else intercepted their message, the polarisation of the photons would change since the incorrect cypher key is used. Thus the two people, the sender and receiver, would understand someone was listening in on the conversation. This is especially useful for data transmission, being immediately detectable before someone can intercept it, essentially making a safe way to transmit important data securely. However, there are drawbacks to this technique, and therefore using methods like hash functions may just be more secure.
+      <br><br>
+      For this problem, we began by understanding Malus's law, which is essentially that when light travels as an electromagnetic wave, its electric field vectors propagate in all different directions perpendicular to its path. A polariser only allows a specific electric field component to pass through. Thus, by tilting the angle at which it comes, only specific components of the electric field can get through. When coding this situation, there would be two different key situations: either parallel filters (0 degrees), crossed filters (90 degrees), or angled filters (45 degrees), each different angle of both filters feeding straight into the probability tree to calculate whether the photon successfully makes it through or gets altered by a middleman — the two separate angles theta for the interceptor and phi for the receiver become the core variables in predicting eavesdropping. All of the code was essentially using parametric equations to plot the different points as the angles changed and to tell the mismatch probability.</p>
     </section>
 
     <!-- TASK 09 : COMPTON -->
@@ -406,12 +446,57 @@ footer.site{
           <canvas id="comptonAngleCanvas"></canvas>
         </div>
       </div>
+      <p class="desc"></p>
+    </section>
+
+    <!-- TASK 10 : ATOMIC ORBITALS -->
+    <section class="panel" id="panel-orbitals">
+      <p class="panel-eyebrow">Task 10 · Atomic orbitals</p>
+      <h2>Hydrogen-like Orbital Wavefunctions</h2>
+
+      <div class="subtabs" id="orbitalTabs">
+        <button class="subtab-btn active" data-orb="d32">3D · l=2, m=0</button>
+        <button class="subtab-btn" data-orb="f43">4F · l=3, m=2</button>
+        <button class="subtab-btn" data-orb="g54">5G · l=4, m=-4</button>
+        <button class="subtab-btn" data-orb="p21">2P · l=1, m=-1</button>
+      </div>
+
+      <div class="orbital-grid">
+        <div class="scope mini">
+          <div class="scope-head"><span>Side view (x–z)</span><span>|ψ|²</span></div>
+          <canvas id="orbitalSideCanvas"></canvas>
+        </div>
+        <div class="scope mini">
+          <div class="scope-head"><span>Top view (x–y)</span><span>|ψ|²</span></div>
+          <canvas id="orbitalTopCanvas"></canvas>
+        </div>
+        <div class="scope mini">
+          <div class="scope-head"><span>3D view</span><span>|ψ|²</span></div>
+          <canvas id="orbital3DCanvas"></canvas>
+        </div>
+      </div>
+      <div class="colorbar"><span>low</span><div class="colorbar-grad"></div><span>high density</span></div>
+      <p class="desc">For hydrogenic orbitals, any series of combinations of n, l and m would work and produce really varied results! This was by far the toughest problem but definitely one of the more interesting ones. Using Erwin Schrödinger's equations lets us actually picture where electrons are. Instead of orbiting like tiny planets, electrons exist in floating probability clouds called orbitals, full of distinct shapes and empty gaps called nodes. The whole idea relies on calculating an electron's wavefunction using its quantum numbers, and squaring that number tells us the probability of finding the electron at any given point.
+      <br><br>
+      To put this into code, we break the math down into two main pieces: the radial part, which determines how far out the cloud stretches, and the angular part, which gives the cloud its distinct shape. In the Python script, we build spatial grids and convert standard x, y, and z coordinates into spherical coordinates (r, θ, and φ) to feed into the orbital formulas for states like 2P, 3D, 4F, and 5G. The program then takes slices through these grids — like cutting a side view at y=0 and a top view at z=0 — to plot colourful 2D maps of where the electron is most likely to be. Finally, to show the actual 3D shapes, the code filters out all the low-probability space so only the densest lobes and rings show up on the final scatter plot.</p>
+    </section>
+    <section class="panel" id="panel-extensions">
+      <p class="panel-eyebrow">Extra · Worked sheets</p>
+      <h2>Extensions</h2>
+      <div class="extension-list">
+        <a class="extension-item" href="https://drive.google.com/file/d/1r4qFakTKCjtx2KRnmzNrPd6HhNBNI7O5/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+          <span class="extension-name">Quantum Mechanics — Sheet 1</span>
+          <span class="extension-arrow">↗</span>
+        </a>
+        <div class="extension-item extension-placeholder">
+          <span class="extension-name">Quantum Mechanics — Sheet 2</span>
+          <span class="extension-arrow">soon</span>
+        </div>
+      </div>
     </section>
 
   </main>
 </div>
-
-<footer class="site">Rebuilt from standalone Python/Matplotlib scripts into one interactive page · all computation runs client-side in JavaScript</footer>
 
 <script>
 /* =========================================================================
@@ -537,7 +622,7 @@ class Plot{
       const xticks = o.xticks || niceTicks(xlim[0], xlim[1], 6);
       const yticks = o.yticks || niceTicks(ylim[0], ylim[1], 5);
       ctx.strokeStyle = 'rgba(20,24,32,0.08)'; ctx.lineWidth = 1;
-      ctx.fillStyle = '#57606f'; ctx.font = '10.5px IBM Plex Mono, monospace';
+      ctx.fillStyle = '#57606f'; ctx.font = '10.5px Consolas, monospace';
       ctx.textAlign = 'center'; ctx.textBaseline = 'top';
       xticks.forEach(t=>{
         if(t < xlim[0]-1e-9 || t > xlim[1]+1e-9) return;
@@ -597,11 +682,11 @@ class Plot{
     if(!hideAxes){
       ctx.fillStyle = '#1c2430';
       if(o.title){
-        ctx.font = '600 13px Source Serif 4, serif';
+        ctx.font = 'bold 13px Arial, sans-serif';
         ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
         ctx.fillText(o.title, mL, mT-10);
       }
-      ctx.font = '11.5px Inter, sans-serif';
+      ctx.font = '11.5px Arial, sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
       ctx.fillText(o.xlabel, mL+plotW/2, H-6);
       ctx.save();
@@ -619,7 +704,7 @@ class Plot{
   }
   _legend(items, mL, mT, plotW, plotH){
     const ctx = this.ctx;
-    ctx.font = '10.5px Inter, sans-serif';
+    ctx.font = '10.5px Arial, sans-serif';
     const pad=6, swatch=13, lineH=16.5;
     let maxW=0;
     items.forEach(it=> maxW = Math.max(maxW, ctx.measureText(it.label).width));
@@ -754,11 +839,22 @@ document.getElementById('tabNav').addEventListener('click', e=>{
     vS.textContent = parseFloat(elS.value).toFixed(2);
   }
 
+  function randomiseSliders(){
+    function randStep(el){
+      const min = parseFloat(el.min), max = parseFloat(el.max), step = parseFloat(el.step) || 1;
+      const steps = Math.round((max - min) / step);
+      el.value = min + step * Math.floor(Math.random() * (steps + 1));
+    }
+    randStep(elWalks); randStep(elN); randStep(elS);
+    syncLabels();
+    regenerate();
+  }
+
   [elWalks, elN, elS].forEach(el=>{
     el.addEventListener('input', syncLabels);
     el.addEventListener('change', ()=>{ syncLabels(); regenerate(); });
   });
-  btn.addEventListener('click', regenerate);
+  btn.addEventListener('click', randomiseSliders);
   window.addEventListener('resize', ()=>{ if(!rafId && walksData.length) plot.draw(); });
 
   tabControllers.walk = {
@@ -1275,7 +1371,7 @@ document.getElementById('tabNav').addEventListener('click', e=>{
     }
     ctx.stroke();
 
-    ctx.fillStyle = '#1c2430'; ctx.font = '12px Inter, sans-serif';
+    ctx.fillStyle = '#1c2430'; ctx.font = '12px Arial, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('θ', X(Math.sin(theta)*1.08), Y(Math.cos(theta)*1.08));
     ctx.fillText('φ', X(Math.sin(phi)*1.08), Y(Math.cos(phi)*1.08));
@@ -1383,6 +1479,224 @@ document.getElementById('tabNav').addEventListener('click', e=>{
 
   window.addEventListener('resize', render);
   tabControllers.compton = { onShow: render };
+  render();
+})();
+
+/* =========================================================================
+   TASK 10 — HYDROGEN-LIKE ATOMIC ORBITALS
+   ========================================================================= */
+(function(){
+  const bohrRadius = 0.529177, Z = 1;
+
+  function factorial(n){ let r=1; for(let i=2;i<=n;i++) r*=i; return r; }
+
+  function genLaguerre(k, alpha, x){
+    if(k === 0) return 1;
+    let Lkm1 = 1, Lk = 1+alpha-x;
+    if(k === 1) return Lk;
+    for(let i=2;i<=k;i++){
+      const Lk1 = ((2*i-1+alpha-x)*Lk - (i-1+alpha)*Lkm1)/i;
+      Lkm1 = Lk; Lk = Lk1;
+    }
+    return Lk;
+  }
+
+  function assocLegendre(l, m, x){
+    m = Math.abs(m);
+    let pmm = 1.0;
+    if(m > 0){
+      const somx2 = Math.sqrt(Math.max(0,(1-x)*(1+x)));
+      let fact = 1.0;
+      for(let i=1;i<=m;i++){ pmm *= -fact*somx2; fact += 2.0; }
+    }
+    if(l === m) return pmm;
+    let pmmp1 = x*(2*m+1)*pmm;
+    if(l === m+1) return pmmp1;
+    let pll = 0;
+    for(let ll=m+2; ll<=l; ll++){
+      pll = ((2*ll-1)*x*pmmp1 - (ll+m-1)*pmm)/(ll-m);
+      pmm = pmmp1; pmmp1 = pll;
+    }
+    return pll;
+  }
+
+  function sphHarmSq(l, m, theta){
+    const am = Math.abs(m);
+    const x = Math.cos(theta);
+    const P = assocLegendre(l, am, x);
+    const norm = (2*l+1)/(4*Math.PI) * factorial(l-am)/factorial(l+am);
+    return norm*P*P;
+  }
+
+  function radialPart(n, l, r, norm){
+    const rho = 2*Z*r/(n*bohrRadius);
+    return norm*Math.exp(-rho/2)*Math.pow(rho,l)*genLaguerre(n-l-1, 2*l+1, rho);
+  }
+
+  function jetColor(t){
+    t = Math.min(1,Math.max(0,t));
+    const clamp = v=>Math.min(1,Math.max(0,v));
+    const fv = 4*t;
+    const r = clamp(Math.min(fv-1.5,-fv+4.5));
+    const g = clamp(Math.min(fv-0.5,-fv+3.5));
+    const b = clamp(Math.min(fv+0.5,-fv+2.5));
+    return [Math.round(r*255), Math.round(g*255), Math.round(b*255)];
+  }
+
+  const orbitals = [
+    { key:'d32', n:3, l:2, m:0, limit:7.5 },
+    { key:'f43', n:4, l:3, m:2, limit:12.0 },
+    { key:'g54', n:5, l:4, m:-4, limit:16.0 },
+    { key:'p21', n:2, l:1, m:-1, limit:4.0 },
+  ];
+
+  const GRID2D = 110, GRID3D = 24;
+
+  function buildOrbital(orb){
+    const {n,l,m,limit} = orb;
+    const norm = Math.sqrt(Math.pow(2*Z/(n*bohrRadius),3) * factorial(n-l-1)/(2*n*factorial(n+l)));
+    const grid = linspace(-limit, limit, GRID2D);
+
+    let sideMax = 0;
+    const sideData = new Float64Array(GRID2D*GRID2D);
+    for(let j=0;j<GRID2D;j++){
+      const z = grid[j];
+      for(let i=0;i<GRID2D;i++){
+        const x = grid[i];
+        const r = Math.sqrt(x*x+z*z)+1e-15;
+        const theta = Math.acos(Math.max(-1,Math.min(1, z/r)));
+        const R = radialPart(n,l,r,norm);
+        const val = R*R*sphHarmSq(l,m,theta);
+        sideData[j*GRID2D+i] = val;
+        if(val > sideMax) sideMax = val;
+      }
+    }
+
+    let topMax = 0;
+    const topData = new Float64Array(GRID2D*GRID2D);
+    const thetaTop = Math.PI/2;
+    const sphTop = sphHarmSq(l,m,thetaTop);
+    for(let j=0;j<GRID2D;j++){
+      const y = grid[j];
+      for(let i=0;i<GRID2D;i++){
+        const x = grid[i];
+        const r = Math.sqrt(x*x+y*y)+1e-15;
+        const R = radialPart(n,l,r,norm);
+        const val = R*R*sphTop;
+        topData[j*GRID2D+i] = val;
+        if(val > topMax) topMax = val;
+      }
+    }
+
+    const grid3 = linspace(-limit, limit, GRID3D);
+    let maxVal3 = 0;
+    const raw = [];
+    for(let k=0;k<GRID3D;k++){
+      const z = grid3[k];
+      for(let j=0;j<GRID3D;j++){
+        const y = grid3[j];
+        for(let i=0;i<GRID3D;i++){
+          const x = grid3[i];
+          const r = Math.sqrt(x*x+y*y+z*z)+1e-15;
+          const theta = Math.acos(Math.max(-1,Math.min(1, z/r)));
+          const R = radialPart(n,l,r,norm);
+          const val = R*R*sphHarmSq(l,m,theta);
+          if(val > maxVal3) maxVal3 = val;
+          raw.push({x,y,z,val});
+        }
+      }
+    }
+    const threshold = 0.05*maxVal3;
+    const pts = raw.filter(p=>p.val > threshold);
+
+    function rasterize(data, maxV){
+      const off = document.createElement('canvas');
+      off.width = GRID2D; off.height = GRID2D;
+      const octx = off.getContext('2d');
+      const img = octx.createImageData(GRID2D, GRID2D);
+      for(let idx=0; idx<GRID2D*GRID2D; idx++){
+        const t = maxV > 0 ? data[idx]/maxV : 0;
+        const [r,g,b] = jetColor(t);
+        img.data[idx*4]=r; img.data[idx*4+1]=g; img.data[idx*4+2]=b; img.data[idx*4+3]=255;
+      }
+      octx.putImageData(img,0,0);
+      return off;
+    }
+
+    return {
+      limit,
+      sideImg: rasterize(sideData, sideMax),
+      topImg: rasterize(topData, topMax),
+      pts, maxVal3
+    };
+  }
+
+  const cache = {};
+  function getData(key){
+    if(!cache[key]) cache[key] = buildOrbital(orbitals.find(o=>o.key===key));
+    return cache[key];
+  }
+
+  const sidePlot = new Plot(document.getElementById('orbitalSideCanvas'), { xlabel:'x / Å', ylabel:'z / Å', equalAspect:true, legend:false });
+  const topPlot = new Plot(document.getElementById('orbitalTopCanvas'), { xlabel:'x / Å', ylabel:'y / Å', equalAspect:true, legend:false });
+  const canvas3D = document.getElementById('orbital3DCanvas');
+  const ctx3D = canvas3D.getContext('2d');
+
+  function draw3D(data){
+    const rect = canvas3D.getBoundingClientRect();
+    const w = Math.max(rect.width,50), h = Math.max(rect.height,50);
+    if(canvas3D.width !== Math.round(w*DPR)){ canvas3D.width=Math.round(w*DPR); canvas3D.height=Math.round(h*DPR); }
+    ctx3D.setTransform(DPR,0,0,DPR,0,0);
+    ctx3D.clearRect(0,0,w,h);
+
+    const azim = -60*Math.PI/180, elev = 30*Math.PI/180;
+    const ca=Math.cos(azim), sa=Math.sin(azim), ce=Math.cos(elev), se=Math.sin(elev);
+    const projected = data.pts.map(p=>{
+      const x1 = p.x*ca - p.y*sa, y1 = p.x*sa + p.y*ca, z1 = p.z;
+      const y2 = y1*ce - z1*se, z2 = y1*se + z1*ce;
+      return { sx:x1, sy:z2, depth:y2, val:p.val };
+    });
+    projected.sort((a,b)=> a.depth-b.depth);
+
+    const scale = Math.min(w,h)*0.42/data.limit;
+    const cx = w/2, cy = h/2;
+    projected.forEach(p=>{
+      const t = p.val/data.maxVal3;
+      const [r,g,b] = jetColor(t);
+      ctx3D.fillStyle = `rgba(${r},${g},${b},0.35)`;
+      ctx3D.beginPath();
+      ctx3D.arc(cx+p.sx*scale, cy-p.sy*scale, 1.3, 0, Math.PI*2);
+      ctx3D.fill();
+    });
+
+    ctx3D.strokeStyle = 'rgba(0,0,0,0.28)'; ctx3D.lineWidth = 1;
+    ctx3D.strokeRect(0.5,0.5,w-1,h-1);
+  }
+
+  let currentKey = 'd32';
+  function render(){
+    const data = getData(currentKey);
+    sidePlot.opts.xlim = [-data.limit,data.limit]; sidePlot.opts.ylim = [-data.limit,data.limit];
+    sidePlot.opts.customFill = (ctx,mL,mT,plotW,plotH)=>{ ctx.imageSmoothingEnabled=true; ctx.drawImage(data.sideImg,mL,mT,plotW,plotH); };
+    sidePlot.draw();
+
+    topPlot.opts.xlim = [-data.limit,data.limit]; topPlot.opts.ylim = [-data.limit,data.limit];
+    topPlot.opts.customFill = (ctx,mL,mT,plotW,plotH)=>{ ctx.imageSmoothingEnabled=true; ctx.drawImage(data.topImg,mL,mT,plotW,plotH); };
+    topPlot.draw();
+
+    draw3D(data);
+  }
+
+  document.getElementById('orbitalTabs').addEventListener('click', e=>{
+    const btn = e.target.closest('.subtab-btn');
+    if(!btn) return;
+    document.querySelectorAll('#orbitalTabs .subtab-btn').forEach(b=> b.classList.toggle('active', b===btn));
+    currentKey = btn.dataset.orb;
+    render();
+  });
+
+  window.addEventListener('resize', render);
+  tabControllers.orbitals = { onShow: render };
   render();
 })();
 </script>

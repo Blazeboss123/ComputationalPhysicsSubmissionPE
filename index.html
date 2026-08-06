@@ -327,6 +327,8 @@ main{ padding:18px clamp(16px,3.4vw,44px) 26px; min-width:0; }
       <p class="panel-eyebrow">Task 04 · Quantum physics</p>
       <h2>Photoelectric Effect</h2>
 
+      <div class="controls" id="metalToggles"></div>
+
       <div class="scope wide">
         <div class="scope-head"><span>Stopping voltage by metal</span><span>0 – 2.5×10¹⁵ Hz</span></div>
         <canvas id="photoCanvas"></canvas>
@@ -1097,23 +1099,48 @@ document.getElementById('tabNav').addEventListener('click', e=>{
     xlabel:'Frequency (Hz)', ylabel:'Stopping voltage (V)', xlim:[0,2.5e15], ylim:[-5,5], legendPos:'bottom-right'
   });
 
-  const series = [];
-  const refLines = [];
+  const activeMetals = new Set(Object.keys(workFunctions));
 
-  Object.keys(visibleLights).forEach(color=>{
-    refLines.push({type:'v', value:visibleFreqs[color], color:visibleLights[color], dash:[], lineWidth:1.4});
-  });
-
+  const toggleBox = document.getElementById('metalToggles');
   Object.keys(workFunctions).forEach((metal,i)=>{
-    const wfJ = workFunctions[metal]*e;
-    const fcut = (wfJ/h)/1e15;
-    refLines.push({type:'v', value:fcut, color:'rgba(124,134,151,0.6)', dash:[2,3], lineWidth:1});
-    const y = frequencies.map(f => (h*f - wfJ)/e);
-    series.push({x:frequencies, y, color:PALETTE[i%PALETTE.length], label:metal, lineWidth:1.6});
+    const label = document.createElement('label');
+    label.className = 'check-item';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.checked = true;
+    cb.dataset.metal = metal;
+    cb.addEventListener('change', ()=>{
+      if (cb.checked) activeMetals.add(metal); else activeMetals.delete(metal);
+      rebuild();
+      render();
+    });
+    label.appendChild(cb);
+    label.appendChild(document.createTextNode(' '+metal));
+    toggleBox.appendChild(label);
   });
 
-  plot.setSeries(series);
-  plot.setRefLines(refLines);
+  function rebuild(){
+    const series = [];
+    const refLines = [];
+
+    Object.keys(visibleLights).forEach(color=>{
+      refLines.push({type:'v', value:visibleFreqs[color], color:visibleLights[color], dash:[], lineWidth:1.4});
+    });
+
+    Object.keys(workFunctions).forEach((metal,i)=>{
+      if (!activeMetals.has(metal)) return;
+      const wfJ = workFunctions[metal]*e;
+      const fcut = (wfJ/h)/1e15;
+      refLines.push({type:'v', value:fcut, color:'rgba(124,134,151,0.6)', dash:[2,3], lineWidth:1});
+      const y = frequencies.map(f => (h*f - wfJ)/e);
+      series.push({x:frequencies, y, color:PALETTE[i%PALETTE.length], label:metal, lineWidth:1.6});
+    });
+
+    plot.setSeries(series);
+    plot.setRefLines(refLines);
+  }
+
+  rebuild();
 
   function render(){ plot.draw(); }
   window.addEventListener('resize', render);

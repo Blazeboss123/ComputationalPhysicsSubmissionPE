@@ -319,7 +319,9 @@ main{ padding:18px clamp(16px,3.4vw,44px) 26px; min-width:0; }
           <canvas id="einsteinCanvas"></canvas>
         </div>
       </div>
-      <p class="desc"></p>
+      <p class="desc wide">A black body is an object that is a perfect absorber and a terrible reflector. And as a result of absorbing all incoming electromagnetic radiation, it also emits radiation; every object does. Task 3 investigates solar irradiance against wavelength, and to program this, we use Planck's law of radiation. As demonstrated by the curves, as the temperature in Kelvin increases, the overall power output increases dramatically, aligning with Stefan–Boltzmann's law. For example, at 6000 K, it peaks strongly around 500 nm, right between the blue and yellow light in the visible spectrum. A really neat example of this right in your own home that we saw is if you turn on an electric stove and it glows red; it's demonstrating blackbody radiation. A large proportion of the code involved looping through each temperature and applying this model to show the distribution of power (irradiance).
+      <br><br>
+      Additionally, this task involved producing a second graph on Einstein's model of molar heat capacity. Building on Einstein's quantum approach, his model predicts that at high temperatures, the heat capacity levels off to 3R, successfully matching the classical prediction of the Dulong–Petit Law. However, at low temperatures, where thermal energy is insufficient to excite the quantised atomic vibrations, Einstein's model correctly shows heat capacity dropping steeply toward zero, fixing the critical flaw of the classical theory. Each metal has a different curve since the stiffer lattice requires more energy and therefore stretches out to the right. Through Task 3 we understood the importance of using old and new models and comparing them (Dulong–Petit vs classical physics).</p>
     </section>
 
     <!-- TASK 04 : PHOTOELECTRIC EFFECT -->
@@ -333,7 +335,9 @@ main{ padding:18px clamp(16px,3.4vw,44px) 26px; min-width:0; }
         <div class="scope-head"><span>Stopping voltage by metal</span><span>0 – 2.5×10¹⁵ Hz</span></div>
         <canvas id="photoCanvas"></canvas>
       </div>
-      <p class="desc">For task 4, since we never learnt about the photoelectric effect (a topic introduced later in the physics curriculum), we did a lot of research beforehand on the topic. The main learning point was that the work function defines the minimum energy required for an electron to be emitted from the surface of a metal; the photoelectric effect varies per metal, and this exactly is what the task is asking us to plot. Using dictionaries for this was quite useful since we could assign multiple values to each metal that we had to plot. Albert Einstein discovered the explanation for the cutoff frequency in 1905, which he later published in his paper. The cutoff frequency is the minimum frequency at which electrons can be emitted. Through online resources, we discovered that the photoelectric effect could be investigated using an anode and cathode. Shining UV light at the anode emits electrons, which go towards the cathode, and by arranging it in a simple circuit, voltage and current can be measured and therefore figure out the energy required. In essence, as long as there is at least one photon with enough energy to transfer it to a bound electron, a photoelectron will appear on the surface of the electrode.</p>
+      <p class="desc">For task 4, since we never learnt about the photoelectric effect (a topic introduced later in the physics curriculum), we did a lot of research beforehand on the topic. The main learning point was that the work function defines the minimum energy required for an electron to be emitted from the surface of a metal; the photoelectric effect varies per metal, and this exactly is what the task is asking us to plot. Using dictionaries for this was quite useful since we could assign multiple values to each metal that we had to plot. Albert Einstein discovered the explanation for the cutoff frequency in 1905, which he later published in his paper. The cutoff frequency is the minimum frequency at which electrons can be emitted. Through online resources, we discovered that the photoelectric effect could be investigated using an anode and cathode. Shining UV light at the anode emits electrons, which go towards the cathode, and by arranging it in a simple circuit, voltage and current can be measured and therefore figure out the energy required. In essence, as long as there is at least one photon with enough energy to transfer it to a bound electron, a photoelectron will appear on the surface of the electrode.
+      <br><br>
+      For the program, for each metal we worked out the stopping voltage by passing through the work functions of each metal. We also plotted the visible light spectrum using values stored on the internet.</p>
     </section>
 
     <!-- TASK 05 : BOHR -->
@@ -349,7 +353,11 @@ main{ padding:18px clamp(16px,3.4vw,44px) 26px; min-width:0; }
         <div class="scope-head"><span id="bohrTitle">Photon emissions · Z = 1</span><span>λ vs photon energy</span></div>
         <canvas id="bohrCanvas"></canvas>
       </div>
-      <p class="desc"></p>
+      <p class="desc wide">https://chemed.chem.purdue.edu/genchem/topicreview/bp/ch6/bohr.html#bohr is where we got a lot of our information.
+      <br><br>
+      For this task, we modelled how photons are emitted when an electron in a hydrogen-like atom falls from higher to lower energy levels. According to Bohr's model, electrons can only exist in specific orbits, so whenever one jumps down to a lower orbit, it releases a photon with an energy equal to the difference between the two energy levels. Using the source linked, we worked through the Rydberg formula, which relates the photon energy to the initial and final quantum numbers and the maximum possible energy of the electron (13.6 eV for hydrogen at Z=1). Once we had the energy, we converted it into a wavelength using E = hc/λ, whilst keeping hc in eV·nm so we didn't require conversions.
+      <br><br>
+      To plot the named series, we realised that each series has a fixed final energy level that the electron drops to, so we decided to store each series name and energy level, and loop through the possible transitions. For each transition, we drew a dashed vertical line at its wavelength to resemble an actual emission-line spectrum, then overlaid star markers to show each line's photon energy.</p>
     </section>
 
     <!-- TASK 06 : ELECTRON DIFFRACTION -->
@@ -365,7 +373,9 @@ main{ padding:18px clamp(16px,3.4vw,44px) 26px; min-width:0; }
       <br><br>
       The experiment consisted of emitting electrons through graphite to act as a diffraction grating (slits of space, same as when done with photons). To apply this to a program, we had to understand that the electrons interfered with themselves and thus created concentric rings across the screen.
       <br><br>
-      When we began this task, we first understood why a phosphor screen is used, which wasn't explained in class. The phosphor screen acts as a detection system for detecting areas of high electron intensity created by constructive interference as the angle of the electron beam increases. As an electron either reflects completely or passes through the atom, the phosphor absorbs the electron and is excited. In these higher energy states, excess energy is released as luminescence (visible light) when de-exciting, giving a clear visual aid for where electron intensity is the greatest.</p>
+      When we began this task, we first understood why a phosphor screen is used, which wasn't explained in class. The phosphor screen acts as a detection system for detecting areas of high electron intensity created by constructive interference as the angle of the electron beam increases. As an electron either reflects completely or passes through the atom, the phosphor absorbs the electron and is excited. In these higher energy states, excess energy is released as luminescence (visible light) when de-exciting, giving a clear visual aid for where electron intensity is the greatest.
+      <br><br>
+      To put it into code, rings of pixels were plotted with a decay function for the gradient, and where particle intensity was high, the region was lighter. We referenced the Gaussian curve in our code for the decay, and iteratively calculated wavelength using λ = h/√(2 × electron mass × electron charge × Voltage).</p>
     </section>
 
     <!-- TASK 07 : PARTICLE IN A BOX -->
@@ -381,7 +391,9 @@ main{ padding:18px clamp(16px,3.4vw,44px) 26px; min-width:0; }
         <div class="scope-head" id="boxHead"><span>Probability density</span><span>x in Å</span></div>
         <canvas id="boxCanvas"></canvas>
       </div>
-      <p class="desc"></p>
+      <p class="desc wide">For this task, we modelled a simple solution to the Schrödinger equation: a particle trapped inside a box that it cannot escape. The Schrödinger equation for this system shows that particles only exist in discrete energy states, and its wavefunction takes the shape of a sine wave that is equal to zero at both walls.
+      <br><br>
+      We set the width of the box to the Bohr radius to keep the energy scale relevant, and for n = 1 to n = 3, we calculated the energy from the formula and converted it from joules to eV. To visualise where the electron is most likely to be found, we plotted the probability density for each value of n. It showed that increasing n produced more oscillation in the probability density, meaning that the electron isn't equally likely to be at any position of the box. For example, the centre of the box has zero probability of containing the electron.</p>
     </section>
 
     <!-- TASK 08 : CLASSICAL vs QUANTUM DETECTOR MISMATCH -->

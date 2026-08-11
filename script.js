@@ -1,6 +1,4 @@
-/* =========================================================================
-   SHARED PLOTTING ENGINE
-   ========================================================================= */
+// plotting
 const DPR = Math.max(window.devicePixelRatio || 1, 1);
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -235,9 +233,7 @@ function linspace(a,b,n){
   return out;
 }
 
-/* =========================================================================
-   TAB NAVIGATION
-   ========================================================================= */
+// tabs
 const tabControllers = {};
 function showTab(name){
   document.querySelectorAll('.tab-btn').forEach(b=> b.classList.toggle('active', b.dataset.tab===name));
@@ -251,9 +247,7 @@ document.getElementById('tabNav').addEventListener('click', e=>{
   showTab(btn.dataset.tab);
 });
 
-/* =========================================================================
-   TASK 01 — RANDOM WALK  (animated draw-in)
-   ========================================================================= */
+// randomwalk
 (function(){
   const canvas = document.getElementById('walkCanvas');
   const plot = new Plot(canvas, {
@@ -366,9 +360,7 @@ document.getElementById('tabNav').addEventListener('click', e=>{
   syncLabels(); active = true; regenerate();
 })();
 
-/* =========================================================================
-   TASK 02 — BROWNIAN MOTION (kinetic collision simulation)
-   ========================================================================= */
+// brownian
 (function(){
   const plot = new Plot(document.getElementById('brownianCanvas'), { equalAspect:true, legend:false, hideAxes:true });
   const statusEl = document.getElementById('brownianStatus');
@@ -492,9 +484,7 @@ document.getElementById('tabNav').addEventListener('click', e=>{
   });
 })();
 
-/* =========================================================================
-   TASK 03 — BLACKBODY RADIATION & EINSTEIN SOLID HEAT CAPACITY
-   ========================================================================= */
+// blackbody
 (function(){
   const c=2.99792458e8, k=1.380649e-23, R=8.314, h=6.62607e-34;
 
@@ -579,9 +569,7 @@ document.getElementById('tabNav').addEventListener('click', e=>{
   renderPlanck(); renderEinstein();
 })();
 
-/* =========================================================================
-   TASK 04 — PHOTOELECTRIC EFFECT
-   ========================================================================= */
+// photoelectric
 (function(){
   const e=1.6021766208e-19, h=6.62607015e-34;
   const workFunctions = { Ag:4.3, Al:4.3, Au:5.1, Cu:4.7, Sn:4.4, Pb:4.3, W:4.5, Ni:4.6, Na:2.4 };
@@ -645,9 +633,7 @@ document.getElementById('tabNav').addEventListener('click', e=>{
   render();
 })();
 
-/* =========================================================================
-   TASK 05 — BOHR MODEL HYDROGENIC EMISSION SPECTRUM
-   ========================================================================= */
+// bohr
 (function(){
   const RE=13.6, hc=1240.0;
   const BOHR_Z = 1, BOHR_TRANS = 19;
@@ -703,9 +689,7 @@ document.getElementById('tabNav').addEventListener('click', e=>{
   render();
 })();
 
-/* =========================================================================
-   TASK 06 — ELECTRON DIFFRACTION
-   ========================================================================= */
+// diffraction
 (function(){
   const h=6.626e-34, m=9.109e-31, eCharge=1.602e-19, R=0.01, d1=0.123e-9;
   const GREENS_STOPS = [
@@ -770,9 +754,7 @@ document.getElementById('tabNav').addEventListener('click', e=>{
   render();
 })();
 
-/* =========================================================================
-   TASK 07 — PARTICLE IN A BOX
-   ========================================================================= */
+// particlebox
 (function(){
   const m=9.10938e-31, h=6.62607e-34, eV=1.60218e-19;
   const nColors = ['#c07a12','#1f7a94','#c14a2f'];
@@ -821,11 +803,7 @@ document.getElementById('tabNav').addEventListener('click', e=>{
   render();
 })();
 
-/* =========================================================================
-   TASK 08 — CLASSICAL vs QUANTUM DETECTOR MISMATCH
-   (combines the two-detector-angle scenario: classical local-hidden-variable
-   prediction vs the quantum entangled-pair prediction, toggled in place)
-   ========================================================================= */
+// detector
 (function(){
   const canvas = document.getElementById('bellCanvas');
   const ctx = canvas.getContext('2d');
@@ -908,9 +886,7 @@ document.getElementById('tabNav').addEventListener('click', e=>{
   render();
 })();
 
-/* =========================================================================
-   TASK 09 — COMPTON SCATTERING
-   ========================================================================= */
+// compton
 (function(){
   const c=2.99792458e8, m=9.10938e-31, h=6.62607e-34, eCharge=1.60218e-19;
   const defaultEnergies = [50,100,200,500,1000];
@@ -1006,9 +982,7 @@ document.getElementById('tabNav').addEventListener('click', e=>{
   render();
 })();
 
-/* =========================================================================
-   TASK 10 — HYDROGEN-LIKE ATOMIC ORBITALS
-   ========================================================================= */
+// orbitals
 (function(){
   const bohrRadius = 0.529177, Z = 1;
 

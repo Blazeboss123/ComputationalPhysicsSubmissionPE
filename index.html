@@ -32,7 +32,7 @@
 
   <main>
 
-    <!-- TASK 01 : RANDOM WALK -->
+    <!-- randomwalk -->
     <section class="panel active" id="panel-walk">
       <p class="panel-eyebrow">Task 01 · Statistical physics</p>
       <h2>2D Random Walk</h2>
@@ -60,7 +60,7 @@
       <p class="desc">To create a 2D random walk, I used the NumPy random module in Python to generate a random radian (0 to 2π), then used sin and cos, multiplied by the step sizes, to generate each displacement, using cos for x-axis changes and sin for y-axis changes. The core challenge is to ensure the code can generate random steps in a short time frame. Instead of using slow for loops for every calculation, the function generates all needed angles and step-size changes in advance, making the code more optimised. To make the step size and steps changeable according to the user's requirements, we first considered allowing user inputs from the terminal. However, this required the code to be terminated and restarted for every change, so we implemented a slider through widgets of matplotlib. This allowed customisable steps, step sizes and number of walks without restarting the code.</p>
     </section>
 
-    <!-- TASK 02 : BROWNIAN MOTION -->
+    <!-- brownian -->
     <section class="panel" id="panel-brownian">
       <p class="panel-eyebrow">Task 02 · Statistical physics</p>
       <h2>Brownian Motion Simulation</h2>
@@ -78,7 +78,7 @@
       During our research, we also explored Graham's law of diffusion, formulated by Scottish chemist Thomas Graham. While this applies to gas kinetics and relative diffusion rates (v ∝ 1/√m), it provided valuable context on how mass affects particle speeds in a system. Before beginning the programming, we planned to define all the necessary functions upfront and then iterate through them to simulate each elastic collision as the smaller molecules hit the larger one. The two core functions handled the displacement of the large ball after a collision and tracked the updated states of both particles during each interaction. By advancing through time steps, each calculation produced a new graph with updated particle positions, resulting in a full animation of the process. One of our main challenges was handling boundary conditions and elastic collisions between particles and the container walls, which required extensive online research to resolve.</p>
     </section>
 
-    <!-- TASK 03 : THERMAL -->
+    <!-- thermal -->
     <section class="panel" id="panel-thermal">
       <p class="panel-eyebrow">Task 03 · Thermal physics</p>
       <h2>Blackbody Radiance &amp; Solid Heat Capacity</h2>
@@ -119,7 +119,7 @@
       Additionally, this task involved producing a second graph on Einstein's model of molar heat capacity. Building on Einstein's quantum approach, his model predicts that at high temperatures, the heat capacity levels off to 3R, successfully matching the classical prediction of the Dulong–Petit Law. However, at low temperatures, where thermal energy is insufficient to excite the quantised atomic vibrations, Einstein's model correctly shows heat capacity dropping steeply toward zero, fixing the critical flaw of the classical theory. Each metal has a different curve since the stiffer lattice requires more energy and therefore stretches out to the right. Through Task 3 we understood the importance of using old and new models and comparing them (Dulong–Petit vs classical physics).</p>
     </section>
 
-    <!-- TASK 04 : PHOTOELECTRIC EFFECT -->
+    <!-- photoelectric -->
     <section class="panel" id="panel-photo">
       <p class="panel-eyebrow">Task 04 · Quantum physics</p>
       <h2>Photoelectric Effect</h2>
@@ -135,7 +135,7 @@
       For the program, for each metal we worked out the stopping voltage by passing through the work functions of each metal. We also plotted the visible light spectrum using values stored on the internet.</p>
     </section>
 
-    <!-- TASK 05 : BOHR -->
+    <!-- bohr -->
     <section class="panel" id="panel-bohr">
       <p class="panel-eyebrow">Task 05 · Atomic physics</p>
       <h2>Bohr Model — Hydrogenic Emission Spectrum</h2>
@@ -155,7 +155,7 @@
       To plot the named series, we realised that each series has a fixed final energy level that the electron drops to, so we decided to store each series name and energy level, and loop through the possible transitions. For each transition, we drew a dashed vertical line at its wavelength to resemble an actual emission-line spectrum, then overlaid star markers to show each line's photon energy.</p>
     </section>
 
-    <!-- TASK 06 : ELECTRON DIFFRACTION -->
+    <!-- diffraction -->
     <section class="panel" id="panel-diffraction">
       <p class="panel-eyebrow">Task 06 · Wave-particle duality</p>
       <h2>Electron Diffraction</h2>
@@ -173,7 +173,7 @@
       To put it into code, rings of pixels were plotted with a decay function for the gradient, and where particle intensity was high, the region was lighter. We referenced the Gaussian curve in our code for the decay, and iteratively calculated wavelength using λ = h/√(2 × electron mass × electron charge × Voltage).</p>
     </section>
 
-    <!-- TASK 07 : PARTICLE IN A BOX -->
+    <!-- particlebox -->
     <section class="panel" id="panel-box">
       <p class="panel-eyebrow">Task 07 · Quantum mechanics</p>
       <h2>Particle in an Infinite Box</h2>
@@ -191,7 +191,7 @@
       We set the width of the box to the Bohr radius to keep the energy scale relevant, and for n = 1 to n = 3, we calculated the energy from the formula and converted it from joules to eV. To visualise where the electron is most likely to be found, we plotted the probability density for each value of n. It showed that increasing n produced more oscillation in the probability density, meaning that the electron isn't equally likely to be at any position of the box. For example, the centre of the box has zero probability of containing the electron.</p>
     </section>
 
-    <!-- TASK 08 : CLASSICAL vs QUANTUM DETECTOR MISMATCH -->
+    <!-- detector -->
     <section class="panel" id="panel-bell">
       <p class="panel-eyebrow">Task 08 · Quantum cryptography</p>
       <h2>Classical vs Quantum Detector Mismatch</h2>
@@ -218,7 +218,7 @@
       For this problem, we began by understanding Malus's law, which is essentially that when light travels as an electromagnetic wave, its electric field vectors propagate in all different directions perpendicular to its path. A polariser only allows a specific electric field component to pass through. Thus, by tilting the angle at which it comes, only specific components of the electric field can get through. When coding this situation, there would be two different key situations: either parallel filters (0 degrees), crossed filters (90 degrees), or angled filters (45 degrees), each different angle of both filters feeding straight into the probability tree to calculate whether the photon successfully makes it through or gets altered by a middleman — the two separate angles theta for the interceptor and phi for the receiver become the core variables in predicting eavesdropping. All of the code was essentially using parametric equations to plot the different points as the angles changed and to tell the mismatch probability.</p>
     </section>
 
-    <!-- TASK 09 : COMPTON -->
+    <!-- compton -->
     <section class="panel" id="panel-compton">
       <p class="panel-eyebrow">Task 09 · Relativistic scattering</p>
       <h2>Compton Scattering of an X-ray Photon</h2>
